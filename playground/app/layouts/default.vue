@@ -4,6 +4,12 @@
 
     <nav>
       <div>{{ siteName }}</div>
+      <!--
+        Type test: vue-router declares $route on 'vue'. The typecheck fails
+        here if the module's generated types hide other packages' 'vue'
+        augmentations from templates.
+      -->
+      <div>{{ $route.path }}</div>
       <div>
         <div>
           <strong>Should contain a random number on HMR</strong>
